@@ -1,0 +1,50 @@
+ALGORITHM analyze_sentence
+VAR
+    char_count : INTEGER := 0;   // Counter for total characters
+    word_count : INTEGER := 0;   // Counter for words
+    vowel_count : INTEGER := 0;  // Counter for vowels
+    current_char : CHAR;         // Holds the current character being read
+    
+BEGIN
+    // Read the first character to initialize the loop
+    Read(current_char);
+    
+    // Loop until we reach the ending period
+    WHILE (current_char != '.') DO
+        
+        // 1. Increment total character count
+        char_count := char_count + 1;
+        
+        // 2. Check for vowels (handling both lowercase and uppercase)
+        IF (current_char = 'a' OR current_char = 'e' OR current_char = 'i' OR current_char = 'o' OR current_char = 'u' OR
+            current_char = 'A' OR current_char = 'E' OR current_char = 'I' OR current_char = 'O' OR current_char = 'U') THEN
+            vowel_count := vowel_count + 1;
+        END_IF
+        
+        // 3. Check for spaces to count words
+        // If we see a space, it means the word before it has ended.
+        IF (current_char = ' ') THEN
+            word_count := word_count + 1;
+        END_IF
+        
+        // Read the next character in the sentence
+        Read(current_char);
+        
+    END_WHILE
+    
+    // --- POST-LOOP ADJUSTMENTS ---
+    
+    // 1. Account for the final period ('.') in the total character length
+    char_count := char_count + 1;
+    
+    // 2. Account for the very last word before the period 
+    // (Since the last word is followed by a '.' and not a space, we add 1 if the sentence isn't empty)
+    IF (char_count > 1) THEN
+        word_count := word_count + 1;
+    END_IF
+
+    // Output the final results
+    Write("Length of the sentence: ", char_count);
+    Write("Number of words: ", word_count);
+    Write("Number of vowels: ", vowel_count);
+END
